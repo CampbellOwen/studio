@@ -1,0 +1,8 @@
+@font-face {
+	font-family: 'Berkeley Mono';
+	font-weight: normal;
+	font-style: normal;
+	src:
+		url('fonts/BerkeleyMono-Regular.woff2') format('woff2'),
+		url('fonts/BerkeleyMono-Regular.woff') format('woff');
+}
