@@ -12,6 +12,9 @@
 	import nowplayingImg from '#lib/assets/images/projects/NowPlaying2.avif';
 	import pixelsortingImg from '#lib/assets/images/projects/pixelsorting.avif';
 	import raytracingImg from '#lib/assets/images/projects/RayTracingInOneWeekend.avif';
+
+	import { routes } from '$app/manifest';
+	console.log(routes);
 </script>
 
 <main>
@@ -377,7 +380,7 @@
 	}
 
 	#job::before {
-		background-image: url('images/microsoft.svg');
+		background-image: url('/images/microsoft.svg');
 		background-repeat: no-repeat;
 		background-size: 16px 16px;
 		display: inline-block;
@@ -388,7 +391,7 @@
 	}
 
 	#location::before {
-		background-image: url('images/canada.svg');
+		background-image: url('/images/canada.svg');
 		background-repeat: no-repeat;
 		background-size: 21.33px 16px;
 		display: inline-block;
@@ -399,7 +402,7 @@
 	}
 
 	#edu::before {
-		background-image: url('images/sfu.svg');
+		background-image: url('/images/sfu.svg');
 		background-repeat: no-repeat;
 		background-size: 21.33px 16px;
 		display: inline-block;
