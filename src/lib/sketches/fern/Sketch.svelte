@@ -2,6 +2,9 @@
 	import { P5Canvas } from 'svelte-p5';
 	import p5 from 'p5';
 	import { SvgRecorder } from '#lib/art/svg/index.ts';
+	import { meta } from './meta.ts';
+	import Panel from '#lib/art/ui/panel/panel.svelte';
+	import type { PanelProperty } from '#lib/art/ui/panel/types.ts';
 
 	type Point = {
 		x: number;
@@ -101,6 +104,9 @@
 		}
 	}
 
+	let onClick = $state(() => {});
+	let properties: PanelProperty[] = $derived([{ label: 'Save svg', type: 'button', onClick }]);
+
 	const sketch = (p: p5) => {
 		let seed: number;
 		let svgRecorder: SvgRecorder;
@@ -109,6 +115,10 @@
 			p.createCanvas(p.windowWidth, p.windowHeight);
 			seed = p.int(Math.random() * 999999);
 			svgRecorder = new SvgRecorder(p);
+
+			onClick = () => {
+				svgRecorder.save(`fern_${seed}.svg`);
+			};
 
 			p.randomSeed(seed);
 			p.noiseSeed(seed);
@@ -301,3 +311,9 @@
 </script>
 
 <P5Canvas {sketch} />
+<Panel
+	title={meta.title}
+	description={meta.description}
+	date={meta.date.toLocaleDateString()}
+	bind:properties
+/>
