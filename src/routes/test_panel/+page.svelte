@@ -15,7 +15,13 @@
 		}
 	]);
 
+	// eslint-disable-next-line svelte/no-inspect
 	$inspect(properties);
 </script>
 
-<Panel title="Test panel" description="This is a test for the panel component" bind:properties />
+<Panel
+	title="Test panel"
+	description="This is a test for the panel component"
+	date="2026-12-14"
+	bind:properties
+/>
