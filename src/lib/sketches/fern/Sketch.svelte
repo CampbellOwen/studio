@@ -101,7 +101,7 @@
 	}
 
 	const sketch = (p: p5) => {
-		let seed;
+		let seed: number;
 
 		p.setup = () => {
 			p.createCanvas(p.windowWidth, p.windowHeight);
@@ -288,6 +288,11 @@
 			}
 
 			//noLoop();
+		};
+		p.keyPressed = () => {
+			if (p.key === 's') {
+				p.saveSVG(`fern_${seed}.svg`);
+			}
 		};
 	};
 </script>
