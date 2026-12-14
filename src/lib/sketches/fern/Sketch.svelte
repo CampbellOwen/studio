@@ -3,7 +3,7 @@
 	import p5 from 'p5';
 	import { SvgRecorder } from '#lib/art/svg/index.ts';
 	import { meta } from './meta.ts';
-	import Panel from '#lib/art/ui/panel/panel.svelte';
+	import Panel from '#lib/art/ui/panel/Panel.svelte';
 	import type { PanelProperty } from '#lib/art/ui/panel/types.ts';
 
 	type Point = {

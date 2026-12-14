@@ -1,5 +1,7 @@
 <script lang="js">
 	import { SvgRecorder } from '#lib/art/svg/index.ts';
+	import { meta } from './meta.ts';
+	import Panel from '#lib/art/ui/panel/Panel.svelte';
 	/* eslint-disable @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call */
 	import { P5Canvas } from 'svelte-p5';
 
@@ -62,3 +64,4 @@
 </script>
 
 <P5Canvas {sketch} />
+<Panel title={meta.title} description={meta.description} date={meta.date.toDateString()} />

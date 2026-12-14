@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Panel from '#lib/art/ui/panel/panel.svelte';
+	import Panel from '#lib/art/ui/panel/Panel.svelte';
 	import type { PanelProperty } from '#lib/art/ui/panel/types.ts';
 
 	let properties: PanelProperty[] = $state([
