@@ -2,6 +2,6 @@ import type { SketchMetadata } from '..';
 
 export const meta: SketchMetadata = {
 	title: 'Moiré',
-	description: "Click and drag to draw lines and create moiré patterns. Press 's' to save.",
-	date: new Date('2024-06-10')
+	description: 'Almost overlapping lines, creating a moiré effect.',
+	date: new Date('2023-06-15')
 };
