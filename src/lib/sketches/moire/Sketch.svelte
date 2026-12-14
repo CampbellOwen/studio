@@ -1,5 +1,5 @@
 <script lang="js">
-	import { SvgRecorder } from '#lib/art/svgRecorder.ts';
+	import { SvgRecorder } from '#lib/art/svg/index.ts';
 	/* eslint-disable @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call */
 	import { P5Canvas } from 'svelte-p5';
 
@@ -15,6 +15,7 @@
 			p.randomSeed(random_seed);
 			p.noiseSeed(random_seed);
 
+			// eslint-disable-next-line @typescript-eslint/no-unsafe-argument
 			svgRecorder = new SvgRecorder(p);
 
 			scale_noise = 1000 + p.random() * 500; //750 + (random() * 500);

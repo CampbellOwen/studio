@@ -1,0 +1,1 @@
+export { SvgRecorder } from './svgRecorder';

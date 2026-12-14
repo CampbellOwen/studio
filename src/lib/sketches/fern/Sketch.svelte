@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { P5Canvas } from 'svelte-p5';
 	import p5 from 'p5';
-	import { SvgRecorder } from '#lib/art/svgRecorder.ts';
+	import { SvgRecorder } from '#lib/art/svg/index.ts';
 
 	type Point = {
 		x: number;
