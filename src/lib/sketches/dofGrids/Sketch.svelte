@@ -2,6 +2,7 @@
 	/* eslint-disable @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call */
 	import { P5Canvas } from 'svelte-p5';
 	import Panel from '#lib/art/ui/panel/panel.svelte';
+	import { meta } from './meta';
 	let onRender = $state(() => {});
 	let onSave = $state(() => {});
 
@@ -162,5 +163,10 @@
 	};
 </script>
 
-<Panel title="Grids w/ DoF" description="This is a test for the panel component" bind:properties />
+<Panel
+	title={meta.title}
+	description={meta.description}
+	date={meta.date.toLocaleDateString()}
+	bind:properties
+/>
 <P5Canvas {sketch} />

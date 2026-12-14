@@ -25,6 +25,7 @@ export type PanelProperty =
 	StringProperty | NumberEntryProperty | NumberSliderProperty | ButtonProperty;
 export type PanelProps = {
 	title: string;
+	date?: string;
 	description?: string;
 	properties?: PanelProperty[];
 };

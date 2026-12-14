@@ -2,7 +2,7 @@
 	import type { PanelProps } from './types';
 	import MinimizeIcon from '#lib/assets/minimize.svelte';
 
-	const { title, description, properties = $bindable() }: PanelProps = $props();
+	const { title, description, date, properties = $bindable() }: PanelProps = $props();
 	const id = $props.id();
 	const ids = $derived(
 		(properties ?? []).map((p, i) => `${id}-${p.type}-${p.label.replace(' ', '')}-${i}`)
@@ -13,13 +13,16 @@
 
 <dialog open data-minimized={minimized} tabindex="-1">
 	<header>
-		<h2>{title}</h2>
-		<button id="minimize" onclick={() => (minimized = !minimized)}>
-			<MinimizeIcon></MinimizeIcon>
-		</button>
+		<div class="header-row">
+			<h2>{title}</h2>
+			<button id="minimize" onclick={() => (minimized = !minimized)}>
+				<MinimizeIcon></MinimizeIcon>
+			</button>
+		</div>
+		{#if date}<time>{date}</time>{/if}
 	</header>
 	<div class="content">
-		<div>{description}</div>
+		<p class="description">{description}</p>
 		{#if (properties?.length ?? 0) > 0}<h3>Controls</h3>
 			<ul>
 				{#each properties as p, i (p)}
@@ -54,14 +57,18 @@
 </dialog>
 
 <style>
-	h2,
-	h3 {
+	h2 {
 		margin: 0;
 	}
 	header {
 		display: flex;
+		flex-direction: column;
+	}
+	.header-row {
+		display: flex;
 		flex-direction: row;
 		justify-content: space-between;
+		gap: 8px;
 	}
 	dialog {
 		display: flex;
@@ -69,6 +76,7 @@
 		gap: 8px;
 		padding-inline: 16px;
 		padding-block: 8px;
+		padding-block-end: 16px;
 		margin: 0;
 		position: fixed;
 		bottom: 16px;
@@ -88,10 +96,9 @@
 			opacity: 1;
 		}
 	}
-	dialog[data-minimized='true'] > .content {
-		display: none;
-	}
-	dialog[data-minimized='true'] h2 {
+	dialog[data-minimized='true'] h2,
+	dialog[data-minimized='true'] > .content,
+	dialog[data-minimized='true'] time {
 		display: none;
 	}
 
@@ -135,5 +142,12 @@
 		&:hover:active {
 			background-color: grey;
 		}
+	}
+
+	.description {
+		max-width: 40ch;
+	}
+	p {
+		margin-top: 0;
 	}
 </style>

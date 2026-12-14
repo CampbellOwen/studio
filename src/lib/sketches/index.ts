@@ -3,6 +3,7 @@ import type { Component } from 'svelte';
 export interface SketchMetadata {
 	title: string;
 	date: Date;
+	description?: string;
 }
 
 const metas = import.meta.glob<SketchMetadata>('./*/meta.ts', { eager: true, import: 'meta' });
