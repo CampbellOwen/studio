@@ -1,4 +1,5 @@
 <script lang="js">
+	import { SvgRecorder } from '#lib/art/svgRecorder.ts';
 	/* eslint-disable @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call */
 	import { P5Canvas } from 'svelte-p5';
 
@@ -7,11 +8,14 @@
 		let scale_noise;
 		let scale_time;
 		let scale_r;
+		let svgRecorder;
 		p.setup = () => {
 			p.createCanvas(p.windowWidth, p.windowHeight);
 			random_seed = p.int(p.random() * 1000000);
 			p.randomSeed(random_seed);
 			p.noiseSeed(random_seed);
+
+			svgRecorder = new SvgRecorder(p);
 
 			scale_noise = 1000 + p.random() * 500; //750 + (random() * 500);
 			scale_time = 20 + p.random() * 100;
@@ -50,7 +54,7 @@
 
 		p.keyPressed = () => {
 			if (p.key === 's') {
-				p.saveSVG(`moire_${random_seed}.svg`);
+				svgRecorder.save(`moire_${random_seed}.svg`);
 			}
 		};
 	};

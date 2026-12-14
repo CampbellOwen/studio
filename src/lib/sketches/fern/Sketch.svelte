@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { P5Canvas } from 'svelte-p5';
 	import p5 from 'p5';
+	import { SvgRecorder } from '#lib/art/svgRecorder.ts';
 
 	type Point = {
 		x: number;
@@ -102,10 +103,12 @@
 
 	const sketch = (p: p5) => {
 		let seed: number;
+		let svgRecorder: SvgRecorder;
 
 		p.setup = () => {
 			p.createCanvas(p.windowWidth, p.windowHeight);
 			seed = p.int(Math.random() * 999999);
+			svgRecorder = new SvgRecorder(p);
 
 			p.randomSeed(seed);
 			p.noiseSeed(seed);
@@ -291,7 +294,7 @@
 		};
 		p.keyPressed = () => {
 			if (p.key === 's') {
-				p.saveSVG(`fern_${seed}.svg`);
+				svgRecorder.save(`fern_${seed}.svg`);
 			}
 		};
 	};
