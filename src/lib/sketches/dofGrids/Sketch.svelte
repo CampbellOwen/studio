@@ -1,6 +1,19 @@
 <script lang="js">
 	/* eslint-disable @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call */
 	import { P5Canvas } from 'svelte-p5';
+	import Panel from '#lib/art/ui/panel/panel.svelte';
+	let onRender = $state(() => {});
+	let onSave = $state(() => {});
+
+	let e = $state({ type: 'numberslider', min: 0.0, max: 5.0, value: 1.2, label: 'e' });
+	let m = $state({ type: 'numberslider', min: 0.0, max: 5.0, value: 0.6, label: 'm' });
+
+	let properties = $derived([
+		m,
+		e,
+		{ type: 'button', label: 'Render', onClick: onRender },
+		{ type: 'button', label: 'Save image', onClick: onSave }
+	]);
 
 	function createGrid(cols, rows, spacing) {
 		let grid = {
@@ -55,21 +68,13 @@
 		let offset_y = 0;
 		let offset_z = 0;
 
-		let m_slider;
-		let e_slider;
-		let render_button;
-		let save_button;
 		p.setup = () => {
-			p.createCanvas(750, 1334);
+			p.createCanvas(750, p.windowHeight);
 			p.frameRate(30);
 
-			m_slider = p.createSlider(0.0, 5, 1.0, 0);
-			e_slider = p.createSlider(0, 5, 1.0, 0);
-			render_button = p.createButton('Render');
-			render_button.mousePressed(onRender);
-
-			save_button = p.createButton('Save image');
-			save_button.mousePressed(p.saveCanvas);
+			onSave = () => {
+				p.saveCanvas('gridswdof.png');
+			};
 
 			grid = createGrid(7, 12, 50);
 			console.log(grid);
@@ -107,11 +112,8 @@
 		};
 
 		p.draw = () => {};
-		function onRender() {
+		onRender = () => {
 			p.background('black');
-
-			const e = e_slider.value();
-			const m = m_slider.value();
 
 			p.strokeWeight(2);
 			p.stroke('rgba(255, 255, 255, 0.05)');
@@ -141,7 +143,7 @@
 					// const m = 0.1;
 					// const e = 2;
 
-					const r = m * p.pow(p.abs(f - dist), e);
+					const r = m.value * p.pow(p.abs(f - dist), e.value);
 
 					let offset = randSphere(r);
 
@@ -156,8 +158,9 @@
 
 				// line(offset_x + from.pos.x, offset_y + from.pos.y, offset_x + to.pos.x, offset_y + to.pos.y);
 			});
-		}
+		};
 	};
 </script>
 
+<Panel title="Grids w/ DoF" description="This is a test for the panel component" bind:properties />
 <P5Canvas {sketch} />
