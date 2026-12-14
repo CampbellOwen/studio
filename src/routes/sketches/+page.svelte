@@ -10,7 +10,9 @@
 <ul>
 	{#each sketchesByDate as sketch (sketch.slug)}
 		<li>
-			<a href={resolve(`/sketches/(pieces)/[slug]`, { slug: sketch.slug })}>{sketch.title}</a>
+			<a href={resolve(`/sketches/(pieces)/[slug]`, { slug: sketch.slug })}>
+				{sketch.date.toLocaleDateString()} - {sketch.title}
+			</a>
 		</li>
 	{/each}
 </ul>
