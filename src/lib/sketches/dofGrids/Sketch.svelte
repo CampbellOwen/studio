@@ -1,7 +1,7 @@
 <script lang="js">
 	/* eslint-disable @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call */
 	import { P5Canvas } from 'svelte-p5';
-	import Panel from '#lib/art/ui/panel/panel.svelte';
+	import Panel from '#lib/art/ui/panel/Panel.svelte';
 	import { meta } from './meta';
 	let onRender = $state(() => {});
 	let onSave = $state(() => {});
