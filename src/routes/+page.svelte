@@ -14,6 +14,7 @@
 	import raytracingImg from '#lib/assets/images/projects/RayTracingInOneWeekend.avif';
 
 	import { routes } from '$app/manifest';
+	import { resolve } from '$app/paths';
 	console.log(routes);
 </script>
 
@@ -57,7 +58,7 @@
 					alt="Artistic design generated with cellular automata"
 				/>
 				<h2>
-					<a href="/sketches"> Generative Art </a>
+					<a href={resolve('/sketches')}> Generative Art </a>
 				</h2>
 				<div class="project-description">My collection of generative art projects.</div>
 			</div>
