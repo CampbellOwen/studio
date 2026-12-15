@@ -53,6 +53,19 @@
 				<img
 					class="project-image"
 					width="100%"
+					src={cellularAutomataImg}
+					alt="Artistic design generated with cellular automata"
+				/>
+				<h2>
+					<a href="/sketches"> Generative Art </a>
+				</h2>
+				<div class="project-description">My collection of generative art projects.</div>
+			</div>
+
+			<div class="project-card thick-border">
+				<img
+					class="project-image"
+					width="100%"
 					src={nowlisteningImg}
 					alt="Collage of various album covers"
 				/>
@@ -140,21 +153,6 @@
 				<div class="project-description">
 					Marching squares on real-world height map data. Written in Python.
 				</div>
-			</div>
-
-			<div class="project-card thick-border">
-				<img
-					class="project-image"
-					width="100%"
-					src={cellularAutomataImg}
-					alt="Artistic design generated with cellular automata"
-				/>
-				<h2>
-					<a href="https://openprocessing.org/sketch/1974840" target="_blank" rel="noopener">
-						Cellular Automata
-					</a>
-				</h2>
-				<div class="project-description">3 state 1 dimensional cellular automata</div>
 			</div>
 
 			<div class="project-card thick-border">
